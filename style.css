@@ -41,11 +41,11 @@ header .btn{white-space:nowrap;min-height:2.75rem;padding:.4rem 1.1rem}
 #menu{display:none}
 
 /* opening */
-.hero{display:grid;align-content:space-between;gap:clamp(2rem,6vh,4rem);min-height:min(calc(100svh - var(--bar)),56rem);padding:clamp(2rem,6vh,4rem) var(--side)}
-.hero>img{height:auto;max-width:min(62rem,calc(40svh*3));margin:auto}
-.hero .split{grid-template-columns:1.3fr 1fr;align-items:end}
-.hero h1{font-size:clamp(2.4rem,min(4.8vw,8.5svh),4.5rem)}
-.hero p{font-size:1.1875rem}
+.hero{position:relative;display:grid;align-items:center;min-height:min(calc(100svh - var(--bar)),56rem);padding:3rem var(--side);overflow:hidden}
+.hero>img{position:absolute;inset:0 0 0 auto;width:78%;object-position:60% 30%;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.hero>div{position:relative;max-width:30rem}
+.hero h1{font-size:clamp(2.6rem,5.2vw,4.75rem)}
+.hero p{margin-top:1.5rem;font-size:1.1875rem;color:#e6e6e0}
 .pull{--s:50;position:relative;display:grid;grid-template-columns:clamp(18%,calc(var(--s)*1%),82%) 1fr;overflow:hidden;aspect-ratio:1}
 .pull figure{position:relative;overflow:hidden}
 .pull img{position:absolute;inset:0}
@@ -134,6 +134,9 @@ footer{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;align-items:center;padding:
 footer a{padding:.4rem 0}
 
 @media(max-width:60rem){
+  .hero{display:block;min-height:0;padding:0 var(--gap) 2.5rem}
+  .hero>img{position:static;width:calc(100% + 2*var(--gap));max-width:none;height:48svh;margin:0 calc(-1*var(--gap));object-position:58% 20%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+  .hero p{margin-top:1rem;font-size:1.0625rem}
   #menu{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;background:none;color:#fff;cursor:pointer}
   header{gap:.5rem}
   nav{display:none;position:absolute;inset:var(--bar) 0 auto;flex-direction:column;gap:0;padding:.5rem var(--gap) 1.25rem;background:var(--black)}
@@ -145,10 +148,6 @@ footer a{padding:.4rem 0}
 }
 @media(max-width:48rem){
   .split,.duo{grid-template-columns:minmax(0,1fr)}
-  .hero{align-content:center;min-height:calc(88svh - var(--bar))}
-  .hero .split{grid-template-columns:1fr;gap:1rem}
-  .hero h1{font-size:clamp(2.4rem,9vw,4rem)}
-  .hero p{font-size:1.0625rem}
   .acts{margin-top:1.5rem}
   .pull img{object-position:center 22%}
   .facts,.team{grid-template-columns:1fr}
