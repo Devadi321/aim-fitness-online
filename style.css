@@ -105,6 +105,9 @@ input[type=range]{width:100%;height:2.75rem;accent-color:var(--gold)}
 .facts div{padding:1.25rem 0;border-top:2px solid var(--ink)}
 .facts dt{font:400 1.75rem/1.2 Anton,Impact,sans-serif;text-transform:uppercase}
 .facts dd{margin-top:.35rem}
+.team div{padding-bottom:2.5rem;border-color:var(--gold)}
+.team h3{font:400 clamp(1.75rem,3vw,2.5rem)/1.2 Anton,Impact,sans-serif;text-transform:uppercase}
+.team ul{margin-top:.75rem;color:var(--soft)}
 .faq{max-width:52rem}
 .faq summary{font-weight:700;font-size:1.1875rem}
 .faq details p{padding-bottom:1.25rem;color:var(--muted)}
