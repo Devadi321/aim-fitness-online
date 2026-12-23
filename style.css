@@ -37,14 +37,16 @@ header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1.5r
 nav{display:flex;gap:1.75rem}
 nav a{text-decoration:none;padding:.6rem 0}
 nav a:hover{color:var(--gold)}
-header .btn{min-height:2.75rem;padding:.4rem 1.1rem}
+header .btn{white-space:nowrap;min-height:2.75rem;padding:.4rem 1.1rem}
 #menu{display:none}
 
 /* opening */
-.hero{display:grid;grid-template-columns:1fr 1fr;padding:0;min-height:min(calc(100svh - var(--bar)),50rem)}
-.hero>div:first-child{align-self:center;padding:3rem var(--gap) 3rem var(--side)}
-.hero p{margin-top:1.5rem;font-size:1.1875rem}
-.pull{--s:50;position:relative;display:grid;grid-template-columns:clamp(18%,calc(var(--s)*1%),82%) 1fr;overflow:hidden;min-height:26rem}
+.hero{display:grid;align-content:space-between;gap:clamp(2rem,6vh,4rem);min-height:min(calc(100svh - var(--bar)),56rem);padding:clamp(2rem,6vh,4rem) var(--side)}
+.hero>img{height:auto;max-width:min(62rem,calc(40svh*3));margin:auto}
+.hero .split{grid-template-columns:1.3fr 1fr;align-items:end}
+.hero h1{font-size:clamp(2.4rem,min(4.8vw,8.5svh),4.5rem)}
+.hero p{font-size:1.1875rem}
+.pull{--s:50;position:relative;display:grid;grid-template-columns:clamp(18%,calc(var(--s)*1%),82%) 1fr;overflow:hidden;aspect-ratio:1}
 .pull figure{position:relative;overflow:hidden}
 .pull img{position:absolute;inset:0}
 figcaption{font-weight:700}
@@ -142,12 +144,12 @@ footer a{padding:.4rem 0}
   .goal .btn{justify-self:start}
 }
 @media(max-width:48rem){
-  .hero,.split,.duo{grid-template-columns:minmax(0,1fr)}
-  .hero{min-height:0}
-  .hero>div:first-child{padding-block:2rem 2.5rem}
-  .hero p{margin-top:1rem;font-size:1.0625rem}
+  .split,.duo{grid-template-columns:minmax(0,1fr)}
+  .hero{align-content:center;min-height:calc(88svh - var(--bar))}
+  .hero .split{grid-template-columns:1fr;gap:1rem}
+  .hero h1{font-size:clamp(2.4rem,9vw,4rem)}
+  .hero p{font-size:1.0625rem}
   .acts{margin-top:1.5rem}
-  .pull{order:-1;min-height:0;height:46svh}
   .pull img{object-position:center 22%}
   .facts,.team{grid-template-columns:1fr}
   .duo,.ways{gap:3.5rem}
