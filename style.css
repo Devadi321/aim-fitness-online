@@ -42,7 +42,7 @@ header .btn{white-space:nowrap;min-height:2.75rem;padding:.4rem 1.1rem}
 
 /* opening */
 .hero{position:relative;display:grid;align-items:center;min-height:min(calc(100svh - var(--bar)),56rem);padding:3rem var(--side);overflow:hidden}
-.hero>img{position:absolute;inset:0 0 0 auto;width:78%;object-position:60% 30%;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.hero>img{position:absolute;inset:0 0 0 auto;width:56%;object-position:50% 12%;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
 .hero>div{position:relative;max-width:30rem}
 .hero h1{font-size:clamp(2.6rem,5.2vw,4.75rem)}
 .hero p{margin-top:1.5rem;font-size:1.1875rem;color:#e6e6e0}
@@ -135,7 +135,7 @@ footer a{padding:.4rem 0}
 
 @media(max-width:60rem){
   .hero{display:block;min-height:0;padding:0 var(--gap) 2.5rem}
-  .hero>img{position:static;width:calc(100% + 2*var(--gap));max-width:none;height:48svh;margin:0 calc(-1*var(--gap));object-position:58% 20%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+  .hero>img{position:static;width:calc(100% + 2*var(--gap));max-width:none;height:min(66svh,130vw);margin:0 calc(-1*var(--gap)) -15svh;object-position:50% 8%;-webkit-mask:linear-gradient(#000 55%,transparent 96%);mask:linear-gradient(#000 55%,transparent 96%)}
   .hero p{margin-top:1rem;font-size:1.0625rem}
   #menu{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;background:none;color:#fff;cursor:pointer}
   header{gap:.5rem}
