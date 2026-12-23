@@ -1,7 +1,5 @@
-// Add Aim's WhatsApp number here (country code first, digits only, e.g. "91XXXXXXXXXX").
-// While it is empty, enquiries go through Instagram.
-const WHATSAPP = "";
-const INSTAGRAM = "https://ig.me/m/aim_gym_mallappally_";
+// Enquiries go to this WhatsApp number (Rahul)
+const WHATSAPP = "917025993202";
 
 const $ = id => document.getElementById(id);
 
@@ -53,22 +51,10 @@ $("bmiGo").onclick = () => choose("goal", program);
 bmi();
 
 // Enquiry
-if (WHATSAPP) {
-  $("send").textContent = "Open in WhatsApp";
-  $("how").textContent = "WhatsApp opens with your message ready. You press send.";
-}
-$("form").onsubmit = async e => {
+$("form").onsubmit = e => {
   e.preventDefault();
   const v = id => $(id).value.trim();
   const text = ["Hi Aim Fitness Online! I would like to join.", `Name: ${v("name")}`, `Goal: ${v("goal")}`, `Training: ${v("mode")}`,
     v("note") && `About me: ${v("note")}`].filter(Boolean).join("\n");
-  $("out").textContent = text;
-  $("out").hidden = false;
-  if (WHATSAPP) return void open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-  let copied = true;
-  try { await navigator.clipboard.writeText(text); } catch { copied = false; }
-  $("how").textContent = copied ? "Copied. Open Instagram, paste the message and send it." : "Copy the message below, then paste it in Instagram.";
-  $("insta").href = INSTAGRAM;
-  $("insta").hidden = false;
-  $("insta").focus();
+  open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 };
