@@ -13,7 +13,30 @@ addEventListener("keydown", e => {
 });
 
 // Before and after divider
-$("seam").oninput = e => e.target.parentNode.style.setProperty("--s", e.target.value);
+const seam = $("seam"), pull = seam.parentNode;
+let touched = false;
+seam.oninput = e => { touched = true; pull.style.setProperty("--s", e.target.value); };
+seam.onpointerdown = () => touched = true;
+
+// One-time hint: slide the divider once so visitors see it can be dragged
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  new IntersectionObserver((entries, obs) => {
+    if (!entries[0].isIntersecting) return;
+    obs.disconnect();
+    const keys = [[0, 50], [0.35, 80], [0.7, 25], [1, 50]], start = performance.now();
+    const tick = now => {
+      if (touched) return;
+      const t = Math.min(1, (now - start) / 1800);
+      const i = keys.findIndex((k, n) => n && t <= k[0]);
+      const [t0, v0] = keys[i - 1], [t1, v1] = keys[i];
+      const p = (t - t0) / (t1 - t0), ease = p * p * (3 - 2 * p);
+      seam.value = v0 + (v1 - v0) * ease;
+      pull.style.setProperty("--s", seam.value);
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: 0.4 }).observe(pull);
+}
 
 // Buttons that fill in the form
 const choose = (field, value) => {
